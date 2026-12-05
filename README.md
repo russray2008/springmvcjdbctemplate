@@ -29,13 +29,25 @@ Built on Spring Framework 7.1 (Jakarta EE), Java 27 and MySQL Connector/J. It is
    docker compose up -d
    ```
 
-2. Build the WAR:
+2. Build the WAR (also runs the tests):
 
    ```
-   mvn package
+   ./mvnw package
    ```
 
 3. Deploy `target/SpringMvcJdbcTemplate.war` to Tomcat (copy it into Tomcat's `webapps` folder), then open http://localhost:8080/SpringMvcJdbcTemplate/.
+
+## Tests
+
+```
+./mvnw verify
+```
+
+- **Controller tests** (`HomeControllerTest`) run the real Spring MVC configuration with MockMvc and a mock DAO.
+- **Integration tests** (`ContactDAOImplIT`) run the DAO's SQL against MySQL 9 in Docker (Testcontainers), using `sql/MySQL_script.sql`. Docker must be running.
+- **Coverage:** JaCoCo fails the build below 80% of lines or 70% of branches. The report is `target/site/jacoco/index.html`.
+
+GitHub Actions runs the same build on every push and pull request.
 
 In Eclipse, the project is set up as a Dynamic Web Project: add it to a Tomcat v11.0 server in the Servers view and start the server.
 
