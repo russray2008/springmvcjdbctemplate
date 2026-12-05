@@ -3,7 +3,6 @@ package net.codejava.spring.controller;
 import java.io.IOException;
 import java.util.List;
 
-import jakarta.servlet.http.HttpServletRequest;
 
 import net.codejava.spring.dao.ContactDAO;
 import net.codejava.spring.model.Contact;
@@ -13,6 +12,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
 /**
@@ -51,15 +51,13 @@ public class HomeController {
 	}
 	
 	@RequestMapping(value = "/deleteContact", method = RequestMethod.GET)
-	public ModelAndView deleteContact(HttpServletRequest request) {
-		int contactId = Integer.parseInt(request.getParameter("id"));
+	public ModelAndView deleteContact(@RequestParam("id") int contactId) {
 		contactDAO.delete(contactId);
 		return new ModelAndView("redirect:/");
 	}
 	
 	@RequestMapping(value = "/editContact", method = RequestMethod.GET)
-	public ModelAndView editContact(HttpServletRequest request) {
-		int contactId = Integer.parseInt(request.getParameter("id"));
+	public ModelAndView editContact(@RequestParam("id") int contactId) {
 		Contact contact = contactDAO.get(contactId);
 		ModelAndView model = new ModelAndView("ContactForm");
 		model.addObject("contact", contact);
