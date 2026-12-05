@@ -1,4 +1,5 @@
-create database contactdb;
+CREATE DATABASE IF NOT EXISTS contactdb;
+USE contactdb;
 
 CREATE TABLE `contact` (
   `contact_id` int(11) NOT NULL AUTO_INCREMENT,
