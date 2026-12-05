@@ -75,7 +75,7 @@ public class ContactDAOImpl implements ContactDAO {
 
 	@Override
 	public Contact get(int contactId) {
-		String sql = "SELECT * FROM contact WHERE contact_id=" + contactId;
+		String sql = "SELECT * FROM contact WHERE contact_id=?";
 		return jdbcTemplate.query(sql, new ResultSetExtractor<Contact>() {
 
 			@Override
@@ -94,7 +94,7 @@ public class ContactDAOImpl implements ContactDAO {
 				return null;
 			}
 			
-		});
+		}, contactId);
 	}
 
 }

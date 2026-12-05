@@ -1,0 +1,25 @@
+# Local MySQL for the app (see getDataSource() in MvcConfiguration.java).
+# On first start it runs sql/MySQL_script.sql to create contactdb and the contact table.
+# Start: docker compose up -d     Stop: docker compose down     Wipe data: docker compose down -v
+name: springmvcjdbctemplate
+
+services:
+  db:
+    image: mysql:9
+    container_name: springmvcjdbctemplate
+    environment:
+      MYSQL_ROOT_PASSWORD: "P@ssw0rd"
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - springmvcjdbctemplate-data:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  springmvcjdbctemplate-data:
